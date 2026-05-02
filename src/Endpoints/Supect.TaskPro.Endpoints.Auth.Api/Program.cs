@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+ï»¿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Supect.TaskPro.Endpoints.Auth.Api.Data;
 
@@ -9,7 +9,7 @@ builder.Services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(builde
 builder.Services
     .AddIdentity<AppUser, IdentityRole>(options =>
     {
-        options.User.RequireUniqueEmail = false;   // we don’t use email
+        options.User.RequireUniqueEmail = false;
     })
     .AddEntityFrameworkStores<AuthDbContext>()
     .AddDefaultTokenProviders();
@@ -27,6 +27,21 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<AuthDbContext>();
+        context.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred applying auth DB migrations.");
+    }
+}
 
 app.MapControllers();
 

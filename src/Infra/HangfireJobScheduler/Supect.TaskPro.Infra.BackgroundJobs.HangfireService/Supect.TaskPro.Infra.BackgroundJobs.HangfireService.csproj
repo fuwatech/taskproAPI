@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" />
+    <ProjectReference Include="..\Supect.TaskPro.Infra.BackgroundJobs.Abstractions\Supect.TaskPro.Infra.BackgroundJobs.Abstractions.csproj" />
+    <ProjectReference Include="..\..\InternalServices\Supect.TaskPro.Infra.InternalServices.UserApiCaller\Supect.TaskPro.Infra.InternalServices.UserApiCaller.csproj" />
+    <ProjectReference Include="..\..\..\AppCore\Shared\Suspect.TaskPro.AppCore.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,6 +1,7 @@
 using Suspect.TaskPro.Endpoints.Api;
 using Suspect.TaskPro.Infra.Persistence.Postgres.Commands;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.ConfigureServices().ConfigurePipeline();
 
@@ -10,6 +11,7 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<AppCommandDbContext>();
+       
         context.Database.EnsureCreated(); // Creates database and tables if they don't exist
         // Or use: context.Database.Migrate(); // Applies any pending migrations
     }

@@ -10,6 +10,7 @@
     <ProjectReference Include="..\..\..\..\Fx\src\Infra\Auth\UserServices\OysterFx.Infra.Auth.UserServices.csproj" />
     <ProjectReference Include="..\..\..\..\Fx\src\Infra\Persistence\RDB.Queries\OysterFx.Infra.Persistence.RDB.Queries.csproj" />
     <ProjectReference Include="..\..\..\AppCore\Shared\Suspect.TaskPro.AppCore.Shared.csproj" />
+    <ProjectReference Include="..\..\InternalServices\Supect.TaskPro.Infra.InternalServices.UserApiCaller\Supect.TaskPro.Infra.InternalServices.UserApiCaller.csproj" />
   </ItemGroup>
 
 </Project>

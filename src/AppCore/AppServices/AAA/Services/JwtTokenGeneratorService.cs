@@ -1,6 +1,7 @@
-﻿namespace Suspect.TaskPro.AppCore.AppServices.AAA.Services;
+namespace Suspect.TaskPro.AppCore.AppServices.AAA.Services;
 
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.IdentityModel.Tokens;
 using Suspect.TaskPro.AppCore.Domain.AAA.Entities;
 using Suspect.TaskPro.AppCore.Shared.AAA.Commands;
@@ -82,22 +83,20 @@ public class JwtTokenGeneratorService : IJwtTokenGeneratorService
 
     private string GenerateRefreshToken()
     {
-        var randomNumber = new byte[32];
-        using var rng = RandomNumberGenerator.Create();
-        rng.GetBytes(randomNumber);
-        return Convert.ToBase64String(randomNumber);
+        var randomNumber = RandomNumberGenerator.GetBytes(32);
+        return WebEncoders.Base64UrlEncode(randomNumber);
     }
 
     private int GetAccessTokenExpirationMinutes()
     {
         int.TryParse(_configuration["Jwt:AccessTokenExpirationMinutes"], out int expirationMinutes);
-        return expirationMinutes > 0 ? expirationMinutes : 15; // پیش‌فرض 15 دقیقه
+        return expirationMinutes > 0 ? expirationMinutes : 15; // default 15 minutes
     }
 
     private int GetRefreshTokenExpirationDays()
     {
         int.TryParse(_configuration["Jwt:RefreshTokenExpirationDays"], out int expirationDays);
-        return expirationDays > 0 ? expirationDays : 7;
+        return expirationDays > 0 ? expirationDays : 30;
     }
 
     private async Task SaveRefreshTokenAsync(string userId, string token, string mobileNumber)
@@ -140,3 +139,6 @@ public class JwtTokenGeneratorService : IJwtTokenGeneratorService
         return newRefreshToken;
     }
 }
+
+
+

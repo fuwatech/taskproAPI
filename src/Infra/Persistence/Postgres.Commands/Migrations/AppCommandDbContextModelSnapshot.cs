@@ -131,6 +131,140 @@ namespace Suspect.TaskPro.Infra.Persistence.Postgres.Commands.Migrations
                     b.ToTable("OtpCodes");
                 });
 
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.DailyPlan", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("PlanDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DailyPlans");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.DailyPlanItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("DailyPlanBusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<long?>("DailyPlanId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDone")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DailyPlanId");
+
+                    b.ToTable("DailyPlanItem");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.PersonalNote", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Color")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsPinned")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PersonalNotes");
+                });
+
             modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ResourcesAggregate.Entities.Resource", b =>
                 {
                     b.Property<long>("Id")
@@ -236,6 +370,198 @@ namespace Suspect.TaskPro.Infra.Persistence.Postgres.Commands.Migrations
                     b.HasIndex("ResourceId");
 
                     b.ToTable("ResourceRate");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ScoringAggregate.Entities.DailyScore", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("BaseScore")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BonusScore")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CalculatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("CompletedSchedules")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("CompletionPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("FinalPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<int>("FinalScore")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsCalculated")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("PenaltyScore")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ScoreDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("TotalSchedules")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DailyScores");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ScoringAggregate.Entities.UserRewardNotification", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RelatedTransactionBusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte>("RewardType")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "IsRead", "CreatedAt");
+
+                    b.ToTable("UserRewardNotifications");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ScoringAggregate.Entities.UserScoreTransaction", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BusinessKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("CreatedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("ModifiedByUserId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("ModifiedDateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ReferenceKey")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<byte>("TransactionType")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "TransactionType", "ReferenceKey")
+                        .IsUnique();
+
+                    b.ToTable("UserScoreTransactions");
                 });
 
             modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.TaskAggregate.Entities.WorkItem", b =>
@@ -914,6 +1240,13 @@ namespace Suspect.TaskPro.Infra.Persistence.Postgres.Commands.Migrations
                     b.ToTable("WrapperKpi");
                 });
 
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.DailyPlanItem", b =>
+                {
+                    b.HasOne("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.DailyPlan", null)
+                        .WithMany("PlanItems")
+                        .HasForeignKey("DailyPlanId");
+                });
+
             modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ResourcesAggregate.Entities.ResourceRate", b =>
                 {
                     b.HasOne("Suspect.TaskPro.AppCore.Domain.ResourcesAggregate.Entities.Resource", null)
@@ -1002,6 +1335,11 @@ namespace Suspect.TaskPro.Infra.Persistence.Postgres.Commands.Migrations
                     b.HasOne("Suspect.TaskPro.AppCore.Domain.WrapperAggregate.Entities.Wrapper", null)
                         .WithMany("WrapperKpis")
                         .HasForeignKey("WrapperId");
+                });
+
+            modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.PersonalAgendaAggregate.Entities.DailyPlan", b =>
+                {
+                    b.Navigation("PlanItems");
                 });
 
             modelBuilder.Entity("Suspect.TaskPro.AppCore.Domain.ResourcesAggregate.Entities.Resource", b =>

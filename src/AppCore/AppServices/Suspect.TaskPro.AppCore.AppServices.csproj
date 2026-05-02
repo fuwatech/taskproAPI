@@ -17,6 +17,8 @@
   <ItemGroup>
     <Folder Include="TaskServices\CheckLists\Queries\" />
     <Folder Include="TaskServices\Costs\Queries\" />
+    <Folder Include="TaskServices\DailyPlans\Commands\" />
+    <Folder Include="TaskServices\DailyPlans\Queries\" />
     <Folder Include="TaskServices\Estimates\Queries\" />
     <Folder Include="TaskServices\LogWorks\Queries\" />
   </ItemGroup>

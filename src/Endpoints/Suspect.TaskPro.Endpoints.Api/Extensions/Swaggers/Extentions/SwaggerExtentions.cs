@@ -17,6 +17,7 @@ public static class SwaggerExtensions
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(delegate (SwaggerGenOptions c)
         {
+            c.EnableAnnotations();
             c.SwaggerDoc(version2, new OpenApiInfo
             {
                 Title = title2,
@@ -86,8 +87,9 @@ public static class SwaggerMiddlewareExtensions
     public static IApplicationBuilder UseSwaggerMiddleware(this IApplicationBuilder app, string title = "API V1")
     {
         string title2 = title;
-        IWebHostEnvironment service = app.ApplicationServices.GetService<IWebHostEnvironment>();
-        if (service != null && service.IsDevelopment())
+         IWebHostEnvironment service = app.ApplicationServices.GetService<IWebHostEnvironment>();
+         if (service != null)//&& service.IsDevelopment()
+
         {
             app.UseSwagger();
             app.UseSwaggerUI(delegate (SwaggerUIOptions options)
